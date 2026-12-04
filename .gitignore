@@ -29,8 +29,9 @@ reference flows/
 ~$*
 .~lock.*
 
-# Claude Code agent config (local)
+# Claude Code agent tooling (local; builders include the assessment builder with model answers)
 .agents/
+/.claude/
 
 # Python cache
 __pycache__/
@@ -43,14 +44,27 @@ __pycache__/
 # Distribution archives (rebuildable — never pushed to GitHub)
 *.zip
 
-# Superseded courseware versions (kept locally + on Drive, not in git)
-courseware/archive/
+# Superseded courseware versions (kept locally + on Drive, not in git) — any depth
+archive/
 
 # Source material the project was derived from — not ours to republish.
 **/reference/
-# ...but keep skill reference IMPLEMENTATIONS (builder scripts the skills run)
-!.claude/skills/**/reference/
-!.claude/skills/**/reference/**
 
 # Assessment Plan — embeds the assessment papers, answer keys and rubric (trainer-only; never pushed)
 Assessment_Plan_*
+
+# Facilitator Guide + Assessment Plan embed the answer keys and rubric:
+# trainer-only (Google Drive + TMS), never GitHub
+**/FG_*
+**/FG-*
+**/Assessment_Plan_*
+**/AP-*
+
+# Trainer-only lab solutions and push records
+labs/*/solution/
+/trainer/
+pushed_links.json
+
+# Finder/iCloud conflict copies ("name 2.ext")
+* [2-9].*
+* [2-9]

@@ -36,7 +36,7 @@
           "conditions": [
             {
               "id": "96180c90-cf34-4201-a9ca-526042e2ce15",
-              "leftValue": "={{ $json.Attending[0] }}",
+              "leftValue": "={{ $json.Attending }}",
               "rightValue": "Yes",
               "operator": {
                 "type": "string",
@@ -95,7 +95,7 @@
             "Name": "={{ $json.Name }}",
             "Email": "={{ $json.Email }}",
             "Phone": "={{ $json.Phone }}",
-            "Attending": "={{ $json.Attending[0] }}"
+            "Attending": "={{ $json.Attending }}"
           },
           "matchingColumns": [],
           "schema": [
@@ -179,6 +179,43 @@
     },
     {
       "parameters": {
+        "formTitle": "Event RSVP",
+        "formDescription": "Scan, fill in and submit. We will reply by email.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Name",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Email",
+              "fieldType": "email",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Phone"
+            },
+            {
+              "fieldLabel": "Message",
+              "fieldType": "textarea"
+            },
+            {
+              "fieldLabel": "Attending",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Yes"
+                  },
+                  {
+                    "option": "No"
+                  }
+                ]
+              },
+              "requiredField": true
+            }
+          ]
+        },
         "options": {}
       },
       "type": "n8n-nodes-base.formTrigger",
@@ -230,7 +267,13 @@
     },
     "On form submission": {
       "main": [
-        []
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
       ]
     }
   },

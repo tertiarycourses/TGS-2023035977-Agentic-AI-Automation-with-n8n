@@ -3,6 +3,43 @@
   "nodes": [
     {
       "parameters": {
+        "formTitle": "Event RSVP",
+        "formDescription": "Scan, fill in and submit. We will reply by email.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Name",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Email",
+              "fieldType": "email",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Phone"
+            },
+            {
+              "fieldLabel": "Message",
+              "fieldType": "textarea"
+            },
+            {
+              "fieldLabel": "Attending",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Yes"
+                  },
+                  {
+                    "option": "No"
+                  }
+                ]
+              },
+              "requiredField": true
+            }
+          ]
+        },
         "options": {}
       },
       "type": "n8n-nodes-base.formTrigger",
@@ -37,7 +74,7 @@
           "value": {
             "Name": "={{ $json.Name }}",
             "Email": "={{ $json.Email }}",
-            "Tel": "={{ $json.Tel }}",
+            "Tel": "={{ $json.Phone }}",
             "Joining": "={{ $('On form submission').item.json['Are you interested to join the event?'] }}",
             "Message": "={{ $('On form submission').item.json.Message }}"
           },
@@ -107,7 +144,7 @@
       "parameters": {
         "sendTo": "angch@tertiaryinfotech.com",
         "subject": "New Enquiry",
-        "message": "=Hi <br> <br>\n\nThere is a new enquiry. Below is the info: <br> <br>\n\nName:{{ $json.Name }} <br>\nEmail:{{ $json.Email }} <br>\nTel:{{ $json.Tel }} <br>\nMessage:{{ $json.Message }} <br>\n\n <br>\nAdmin  <br>\nABC Pte Ltd",
+        "message": "=Hi <br> <br>\n\nThere is a new enquiry. Below is the info: <br> <br>\n\nName:{{ $json.Name }} <br>\nEmail:{{ $json.Email }} <br>\nTel:{{ $json.Phone }} <br>\nMessage:{{ $json.Message }} <br>\n\n <br>\nAdmin  <br>\nABC Pte Ltd",
         "options": {}
       },
       "type": "n8n-nodes-base.gmail",
@@ -218,6 +255,17 @@
         [
           {
             "node": "Decline Reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Joining",
             "type": "main",
             "index": 0
           }

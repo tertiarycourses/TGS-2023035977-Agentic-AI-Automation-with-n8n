@@ -3,6 +3,28 @@
   "nodes": [
     {
       "parameters": {
+        "formTitle": "Event RSVP",
+        "formDescription": "Scan, fill in and submit. We will reply by email.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Name",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Email",
+              "fieldType": "email",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Phone"
+            },
+            {
+              "fieldLabel": "Message",
+              "fieldType": "textarea"
+            }
+          ]
+        },
         "options": {}
       },
       "type": "n8n-nodes-base.formTrigger",
@@ -19,7 +41,7 @@
       "parameters": {
         "sendTo": "angch@tertiaryinfotech.com",
         "subject": "New Enquiry",
-        "message": "=Hi <br> <br>\n\nThere is a new enquiry. Below is the info: <br> <br>\n\nName:{{ $json.Name }} <br>\nEmail:{{ $json.Email }} <br>\nTel:{{ $json.Tel }} <br>\nMessage:{{ $json.Message }} <br>\n\n <br>\nAdmin  <br>\nABC Pte Ltd",
+        "message": "=Hi <br> <br>\n\nThere is a new enquiry. Below is the info: <br> <br>\n\nName:{{ $json.Name }} <br>\nEmail:{{ $json.Email }} <br>\nTel:{{ $json.Phone }} <br>\nMessage:{{ $json.Message }} <br>\n\n <br>\nAdmin  <br>\nABC Pte Ltd",
         "options": {}
       },
       "type": "n8n-nodes-base.gmail",
@@ -47,7 +69,7 @@
             "Joining": true,
             "Name": "={{ $json.Name }}",
             "Email": "={{ $json.Email }}",
-            "Tel": "={{ $json.Tel }}",
+            "Tel": "={{ $json.Phone }}",
             "Message": "={{ $json.Message }}"
           },
           "matchingColumns": [],
